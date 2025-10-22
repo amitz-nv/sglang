@@ -46,6 +46,7 @@ from sglang.srt.configs import (
     KimiVLConfig,
     LongcatFlashConfig,
     MultiModalityConfig,
+    NemotronH_Nano_VL_V2_Config,
     NemotronHConfig,
     Qwen3NextConfig,
     Step3VLConfig,
@@ -69,6 +70,7 @@ _CONFIG_REGISTRY: Dict[str, Type[PretrainedConfig]] = {
     DotsVLMConfig.model_type: DotsVLMConfig,
     DotsOCRConfig.model_type: DotsOCRConfig,
     NemotronHConfig.model_type: NemotronHConfig,
+    NemotronH_Nano_VL_V2_Config.model_type: NemotronH_Nano_VL_V2_Config,
 }
 
 for name, cls in _CONFIG_REGISTRY.items():
@@ -122,6 +124,8 @@ def get_hf_text_config(config: PretrainedConfig):
             )
             return thinker_config.text_config
         return thinker_config
+    if hasattr(config, "llm_config"):
+        return config.llm_config
     else:
         return config
 
